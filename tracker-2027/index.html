@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a2032">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Трекер 2027</title>
+<meta name="claude:search" content="A personal habit tracker that looks like a black paper notebook with cream grid pages. Each month has a page of memorable moments with a day score and a pasted-in drawing with an editable speech bubble, a habit grid of crosses, sleep, stress and steps graphs, daily notes with dictation and taped-in photos, and a month-end review. Also known as a bullet journal, habit tracker, mood and sleep log or year planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div id="brand">Трекер <span>2027</span></div>
+  <div id="mswitch">
+    <button id="prev" type="button" aria-label="Попередній місяць">‹</button>
+    <span id="mname" aria-live="polite"></span>
+    <button id="next" type="button" aria-label="Наступний місяць">›</button>
+  </div>
+  <nav id="tabs" aria-label="Розділи">
+    <a href="#cover">Обкладинка</a>
+    <a href="#month">Місяць і звички</a>
+    <a href="#graphs">Графіки</a>
+    <a href="#notes">Нотатки дня</a>
+    <a href="#review">Кінець місяця</a>
+  </nav>
+  <div id="saved" role="status"></div>
+</header>
+<main id="book"><div class="spread"><div class="page"><h2>Відкриваю блокнот…</h2></div><div class="page"></div></div></main>
+<footer id="foot">
+  <span id="where">Локальний блокнот</span>
+  <button id="install" type="button" class="hide">Встановити на комп'ютер</button>
+<div class="transfer"><button id="cloud" type="button">Підключити хмару</button> <button id="export" type="button">Експорт</button> <button id="import" type="button">Імпорт</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+</footer>
+<div id="zoom" hidden><img id="zimg" alt="Фото з нотатки"></div>
+<input id="pick" type="file" accept="image/*" multiple hidden>
+<input id="pickAva" type="file" accept="image/*" hidden>
+
+
+<script src="cloud.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

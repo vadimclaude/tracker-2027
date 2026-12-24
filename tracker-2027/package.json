@@ -1,0 +1,6 @@
+{
+  "name": "tracker-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {"start": "python -m http.server 8765"}
+}
