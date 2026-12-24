@@ -49,12 +49,19 @@ const fmt = (n, dig = 1) => n === null ? '–' : (Math.round(n * 10**dig) / 10**
 /* ---------- saving: one write at a time per document, merged patches */
 
 const STORAGE = 'tracker2027-v1';
+let editRevision = 0;
+function sameData(a,b){
+  const normalize = v => Array.isArray(v) ? v.map(normalize) :
+    isObj(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k,normalize(v[k])])) : v;
+  return JSON.stringify(normalize(a)) === JSON.stringify(normalize(b));
+}
 function say(t){ $('#saved').textContent = t; }
 function persist(){
   try { localStorage.setItem(STORAGE, JSON.stringify(state)); say('Збережено на цьому пристрої'); }
   catch { say('Не вдалося зберегти. Перевірте вільне місце та зробіть експорт.'); }
 }
 function change(kind, keys, val, i = cur){
+  editRevision++;
   setIn(kind === 'cover' ? state.cover : kind === 'settings' ? state.settings : month(i), keys, val);
   persist();
   const id = kind === 'month' ? 'm-' + keyOf(i) : kind;
@@ -533,7 +540,7 @@ $('#importFile').onchange = async e => {
     }
     state.cover = isObj(obj.cover) ? obj.cover : {};
     state.settings = isObj(obj.settings) ? obj.settings : {};
-    state.months = obj.months; persist();
+    state.months = obj.months; editRevision++; persist();
     if (TrackerCloud.connected) {
       TrackerCloud.enqueue('cover', state.cover, true);
       TrackerCloud.enqueue('settings', state.settings, true);
@@ -594,16 +601,16 @@ let pulling = false;
 async function pull(){
   if (!TrackerCloud.connected || TrackerCloud.pending || pulling || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
   pulling = true;
+  const revisionAtStart = editRevision;
   try {
     const docs = await TrackerCloud.docs();
-    if (!TrackerCloud.pending && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
+    if (revisionAtStart === editRevision && !TrackerCloud.pending && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) {
       const incoming = {cover:{},settings:{},months:{}};
       for (const doc of docs) {
         if (doc.id === 'cover' || doc.id === 'settings') incoming[doc.id] = doc.data || {};
         else if (/^m-202[67]-(0[1-9]|1[0-2])$/.test(doc.id)) incoming.months[doc.id.slice(2)] = doc.data || {};
       }
-      if (JSON.stringify(incoming) !== JSON.stringify(state)) await applyDocs(docs);
-      else { await loadPhotos(); refresh(); }
+      if (!sameData(incoming, state)) await applyDocs(docs);
     }
   } catch { say('Хмара тимчасово недоступна.'); }
   finally { pulling = false; }
