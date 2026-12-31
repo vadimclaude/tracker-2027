@@ -1,0 +1,5 @@
+ios/
+www/
+node_modules/
+scripts/
+capacitor.config.json

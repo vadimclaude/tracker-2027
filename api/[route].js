@@ -2,6 +2,16 @@ export const config = { api: { bodyParser: { sizeLimit: '5mb' } } };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  // The iPhone app (Capacitor) loads its page from capacitor://localhost and calls this API from there.
+  const origin = req.headers.origin;
+  if (origin === 'capacitor://localhost' || origin === 'ionic://localhost') {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'X-Tracker-Key, Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  if (req.method === 'OPTIONS') return res.status(204).end();
   const { SUPABASE_URL, SUPABASE_SERVICE_KEY, TRACKER_KEY } = process.env;
   if (!SUPABASE_URL || !SUPABASE_SERVICE_KEY || !TRACKER_KEY) return res.status(503).json({error:'Хмару ще не налаштовано'});
   if (req.headers['x-tracker-key'] !== TRACKER_KEY) return res.status(401).json({error:'Неправильний ключ'});

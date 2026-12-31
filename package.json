@@ -2,5 +2,15 @@
   "name": "tracker-2027",
   "private": true,
   "type": "module",
-  "scripts": {"start": "python -m http.server 8765"}
+  "scripts": {
+    "start": "python -m http.server 8765",
+    "build:web": "node scripts/build-web.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0"
+  }
 }

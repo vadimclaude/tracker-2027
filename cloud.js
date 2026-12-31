@@ -3,8 +3,10 @@ window.TrackerCloud = (() => {
   let key = localStorage.getItem('tracker-cloud-key') || '';
   let queue = JSON.parse(localStorage.getItem('tracker-outbox') || '[]'), running = false;
   const images = new Map();
+  // In the iPhone app the page is not served by Vercel, so the API needs the full address.
+  const API = /^https?:$/.test(location.protocol) ? './api/' : 'https://tracker-2027-eight.vercel.app/api/';
   async function request(path, body, candidate = key) {
-    const r = await fetch('./api/' + path, {
+    const r = await fetch(API + path, {
       method:body === undefined ? 'GET' : 'POST',
       headers:{'X-Tracker-Key':candidate, ...(body === undefined ? {} : {'Content-Type':'application/json'})},
       ...(body === undefined ? {} : {body:JSON.stringify(body)})

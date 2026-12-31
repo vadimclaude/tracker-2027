@@ -1,0 +1,9 @@
+{
+  "appId": "com.vadim.tracker2027",
+  "appName": "Трекер 2027",
+  "webDir": "www",
+  "backgroundColor": "#1a2032",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
